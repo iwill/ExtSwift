@@ -152,6 +152,17 @@ public extension UIImage {
     }
 }
 
+// MARK: UIBarButtonItem
+
+public extension UIBarButtonItem {
+    @MainActor @preconcurrency
+    convenience init(title: String? = nil, image: UIImage? = nil, primaryActionHandler: @escaping (UIAction) -> Void/* , menu: UIMenu? = nil */) {
+        self.init(title: title, image: image, primaryAction: UIAction(title: title ?? "", image: image ?? UIImage()) { action in
+            return primaryActionHandler(action)
+        })
+    }
+}
+
 // MARK: UIEdgeInsets
 
 public extension UIEdgeInsets {
