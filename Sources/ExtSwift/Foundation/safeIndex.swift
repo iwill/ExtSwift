@@ -20,7 +20,9 @@ public extension Collection {
     
     /// supports negative-integer as backward-index: `-1` -> `count - 1`
     subscript(safe index: Index) -> Iterator.Element? where Self.Index == Int {
-        let index = index >= 0 ? index : count + index
+        // uses negative if `index + count < 0`
+        // does not support `index % count + count`
+        let index = index >= 0 ? index : index + count
         guard indices.contains(index) else { return nil }
         return self[index]
     }
