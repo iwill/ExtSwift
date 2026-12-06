@@ -196,7 +196,7 @@ public extension ObjectMutable where Self: AnyObject & ObjectMutable & Mutable {
         mutate(self)
         `var` = (self as! T)
     }
-    func mutate<T: AnyObject>(`var`: inout T?) -> Self {
+    func set<T: AnyObject>(`var`: inout T?) -> Self {
         `var` = (self as! T)
         return self
     }
