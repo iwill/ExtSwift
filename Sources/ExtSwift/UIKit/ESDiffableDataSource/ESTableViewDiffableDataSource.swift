@@ -9,6 +9,11 @@
 #if canImport(UIKit)
 import UIKit
 
+/// 1. dataSource: create dataSource with cellProvider, cellProvider dequeue cells with registrations
+/// 2. registration: register configuration for a kind of cells, which configure cells
+/// 3. configuration: configue text and secondaryText ... for cells with indexPath and data
+/// 4. dataSource: apply data snapshot with SnapshotBuilder, and call reloadData
+
 /// #see UITableViewDiffableDataSource
 
 public extension UITableView {
